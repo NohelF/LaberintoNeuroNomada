@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroNómada: El Laberinto 3D</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Scripts Externos -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+</head>
+<body>
+    <!-- Pantalla de Selección -->
+    <div id="start-screen" class="overlay">
+        <div class="content-box">
+            <h1 class="neon-text">NEURONÓMADA</h1>
+            <p>Selecciona tu avatar para ingresar a la red</p>
+            <div class="character-selection">
+                <div class="char-card" onclick="selectChar('android')">
+                    <h3>Androide</h3>
+                    <p>Velocidad: 🟡🟡🟡<br>Visión: 🟡🟡⚪</p>
+                </div>
+                <div class="char-card" onclick="selectChar('hacker')">
+                    <h3>Hacker</h3>
+                    <p>Velocidad: 🟡🟡⚪<br>Visión: 🟡🟡🟡</p>
+                </div>
+                <div class="char-card" onclick="selectChar('ai')">
+                    <h3>IA</h3>
+                    <p>Velocidad: 🟡🟡🟡<br>Visión: 🟡🟡⚪</p>
+                </div>
+                <div class="char-card" onclick="selectChar('cyborg')">
+                    <h3>Cyborg</h3>
+                    <p>Velocidad: 🟡🟡🟡<br>Visión: 🟡🟡🟡</p>
+                </div>
+            </div>
+            <button class="start-btn" onclick="startGame()">INICIAR SISTEMA</button>
+        </div>
+    </div>
+
+    <!-- HUD del Juego -->
+    <div id="hud" class="hidden">
+        <div class="stats-box">
+            <div id="level-indicator">NIVEL: 1</div>
+            <div id="skill-indicator">HABILIDAD: LISTA</div>
+        </div>
+        <div id="gesture-indicator" class="gesture-pill">MODO TECLADO</div>
+    </div>
+
+    <!-- Panel de Gestos -->
+    <div id="gesture-panel" class="hidden">
+        <div class="webcam-container">
+            <div id="webcam-wrapper"></div>
+            <p id="current-gesture">DETECTANDO...</p>
+        </div>
+        <div class="gesture-guide">
+            <h4>GUÍA DE GESTOS</h4>
+            <img src="gesture_guide.png" alt="Guía de Gestos">
+        </div>
+    </div>
+
+    <!-- Contenedor Three.js -->
+    <div id="game-container"></div>
+
+    <script src="script.js"></script>
+    <script src="gestures.js"></script>
+</body>
+</html>
